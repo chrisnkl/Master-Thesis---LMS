@@ -1,10 +1,10 @@
 package com.chrisnkl.lmscourseservice.application.port.in;
 
-import com.chrisnkl.lmscourseservice.domain.Course;
+import com.chrisnkl.lmscourseservice.domain.course.Course;
 import com.chrisnkl.lmscourseservice.domain.exception.course.CourseCreationException;
 import com.chrisnkl.lmscourseservice.domain.exception.validation.InputValidationException;
 
-public interface CreateCoursesUseCase {
+public interface CreateCourseUseCase {
 
     Course create(CreateCourseCommand command) throws CourseCreationException, InputValidationException;
 

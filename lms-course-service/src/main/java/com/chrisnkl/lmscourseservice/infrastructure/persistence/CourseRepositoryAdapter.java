@@ -1,0 +1,32 @@
+package com.chrisnkl.lmscourseservice.infrastructure.persistence;
+
+import com.chrisnkl.lmscourseservice.application.port.out.CourseRepositoryPort;
+import com.chrisnkl.lmscourseservice.domain.course.Course;
+import com.chrisnkl.lmscourseservice.domain.PageResult;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class CourseRepositoryAdapter implements CourseRepositoryPort {
+
+    @Override
+    public Course createCourse(String code, String title, String summary, String ownedBy) {
+        return null;
+    }
+
+    @Override
+    public PageResult<Course> getCourses(int page, int size) {
+        return null;
+    }
+
+    @Override
+    public boolean existsByCode(String code) {
+        return false;
+    }
+
+    @Override
+    public Course save(Course course) {
+        return null;
+    }
+}

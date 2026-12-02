@@ -7,4 +7,8 @@ public class BackendException extends RuntimeException {
     public BackendException(String message) {
         super(message);
     }
+
+    public BackendException(String message, Throwable e) {
+        super(message, e);
+    }
 }
