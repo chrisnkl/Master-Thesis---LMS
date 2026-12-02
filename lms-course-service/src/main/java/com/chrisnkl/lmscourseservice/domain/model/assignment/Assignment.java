@@ -11,7 +11,7 @@ public record Assignment(
     String title,
     String description,
     Instant dueAt,
-    Set<String>
+    Set<String> attachments, // TODO: Change to Set<Attachment> when Attachment is implemented
     Set<Submission> submissions,
     Instant createdAt,
     String createdBy,
