@@ -1,4 +1,4 @@
-package com.chrisnkl.lmscourseservice.domain.assignment;
+package com.chrisnkl.lmscourseservice.domain.model.assignment;
 
 import java.time.Instant;
 import java.util.Set;

@@ -3,7 +3,7 @@ package com.chrisnkl.lmscourseservice.application.service;
 import com.chrisnkl.lmscourseservice.application.port.in.CreateCourseUseCase;
 import com.chrisnkl.lmscourseservice.application.port.in.GetCoursesUseCase;
 import com.chrisnkl.lmscourseservice.application.port.out.CourseRepositoryPort;
-import com.chrisnkl.lmscourseservice.domain.course.Course;
+import com.chrisnkl.lmscourseservice.domain.model.course.Course;
 import com.chrisnkl.lmscourseservice.domain.PageResult;
 import com.chrisnkl.lmscourseservice.domain.exception.course.CourseCreationException;
 

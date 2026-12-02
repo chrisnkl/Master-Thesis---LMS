@@ -1,4 +1,4 @@
-package com.chrisnkl.lmscourseservice.domain.course;
+package com.chrisnkl.lmscourseservice.domain.model.course;
 
 import java.time.Instant;
 

@@ -1,7 +1,7 @@
 package com.chrisnkl.lmscourseservice.infrastructure.web.mapper;
 
 import com.chrisnkl.lmscourseservice.application.port.in.CreateCourseUseCase;
-import com.chrisnkl.lmscourseservice.domain.course.Course;
+import com.chrisnkl.lmscourseservice.domain.model.course.Course;
 import com.chrisnkl.lmscourseservice.domain.PageResult;
 import com.chrisnkl.lmscourseservice.infrastructure.web.request.CreateCourseRequest;
 import com.chrisnkl.lmscourseservice.infrastructure.web.response.CourseResponse;

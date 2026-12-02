@@ -1,7 +1,7 @@
 package com.chrisnkl.lmscourseservice.infrastructure.persistence.entity;
 
 
-import com.chrisnkl.lmscourseservice.domain.course.CourseActionLog;
+import com.chrisnkl.lmscourseservice.domain.model.course.CourseActionLog;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

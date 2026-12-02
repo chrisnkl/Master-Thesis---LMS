@@ -1,7 +1,7 @@
 package com.chrisnkl.lmscourseservice.infrastructure.persistence;
 
 import com.chrisnkl.lmscourseservice.application.port.out.CourseRepositoryPort;
-import com.chrisnkl.lmscourseservice.domain.course.Course;
+import com.chrisnkl.lmscourseservice.domain.model.course.Course;
 import com.chrisnkl.lmscourseservice.domain.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

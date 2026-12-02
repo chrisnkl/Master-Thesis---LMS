@@ -1,6 +1,6 @@
 package com.chrisnkl.lmscourseservice.application.port.out;
 
-import com.chrisnkl.lmscourseservice.domain.course.Course;
+import com.chrisnkl.lmscourseservice.domain.model.course.Course;
 import com.chrisnkl.lmscourseservice.domain.PageResult;
 
 public interface CourseRepositoryPort {

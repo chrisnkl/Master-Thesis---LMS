@@ -1,6 +1,6 @@
-package com.chrisnkl.lmscourseservice.domain.course;
+package com.chrisnkl.lmscourseservice.domain.model.course;
 
-import com.chrisnkl.lmscourseservice.domain.assignment.Assignment;
+import com.chrisnkl.lmscourseservice.domain.model.assignment.Assignment;
 import com.chrisnkl.lmscourseservice.domain.exception.validation.InputValidationException;
 
 import java.time.Instant;
