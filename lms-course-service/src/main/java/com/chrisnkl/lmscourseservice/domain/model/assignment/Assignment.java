@@ -1,5 +1,7 @@
 package com.chrisnkl.lmscourseservice.domain.model.assignment;
 
+import com.chrisnkl.lmscourseservice.domain.model.file_submission.Submission;
+
 import java.time.Instant;
 import java.util.Set;
 
