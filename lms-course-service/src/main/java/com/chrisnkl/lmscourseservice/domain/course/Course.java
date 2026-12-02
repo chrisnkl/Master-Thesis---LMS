@@ -1,5 +1,6 @@
-package com.chrisnkl.lmscourseservice.domain;
+package com.chrisnkl.lmscourseservice.domain.course;
 
+import com.chrisnkl.lmscourseservice.domain.assignment.Assignment;
 import com.chrisnkl.lmscourseservice.domain.exception.validation.InputValidationException;
 
 import java.time.Instant;
@@ -15,6 +16,12 @@ public record Course(
         String ownedBy,
         Set<String> assistants,
         Set<Assignment> assignments,
+        Set<String> students,
+        Set<JoinRequest> joinRequests,
+        boolean locked,
+        LockType lockType,
+        String password,
+        long version,
         Set<CourseActionLog> logs,
         Instant createdAt,
         Instant updatedAt
@@ -31,12 +38,22 @@ public record Course(
 
         assistants = assistants != null ? Set.copyOf(assistants) : Set.of();
         assignments = assignments != null ? Set.copyOf(assignments) : Set.of();
+        students = students != null ? Set.copyOf(students) : Set.of();
+        joinRequests = joinRequests != null ? Set.copyOf(joinRequests) : Set.of();
         logs = logs != null ? Set.copyOf(logs) : Set.of();
 
     }
 
     public static boolean isValidCode(String code) {
         return code != null && !code.isBlank() && CODE_PATTERN.matcher(code).matches();
+    }
+
+    public static boolean isLockedAndPasswordProtected(Course course) {
+        return course.locked() && course.lockType() == LockType.PASSWORD;
+    }
+
+    public static boolean isLockedAndRequestProtected(Course course) {
+        return course.locked() && course.lockType() == LockType.REQUEST;
     }
 
     public static Course create(
@@ -57,10 +74,18 @@ public record Course(
                 Set.of(),
                 Set.of(),
                 Set.of(),
+                Set.of(),
+                false,
+                LockType.REQUEST,
+                null,
+                0L,
+                Set.of(),
                 now,
                 now
         );
 
     }
+
+    public enum LockType { PASSWORD, REQUEST }
 
 }
