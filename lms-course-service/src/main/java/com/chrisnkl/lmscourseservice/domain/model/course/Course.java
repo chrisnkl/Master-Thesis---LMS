@@ -48,11 +48,11 @@ public record Course(
         return code != null && !code.isBlank() && CODE_PATTERN.matcher(code).matches();
     }
 
-    public static boolean isLockedAndPasswordProtected(Course course) {
+    public boolean isLockedAndPasswordProtected(Course course) {
         return course.locked() && course.lockType() == LockType.PASSWORD;
     }
 
-    public static boolean isLockedAndRequestProtected(Course course) {
+    public boolean isLockedAndRequestProtected(Course course) {
         return course.locked() && course.lockType() == LockType.REQUEST;
     }
 

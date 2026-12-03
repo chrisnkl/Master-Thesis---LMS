@@ -1,17 +1,17 @@
 services:
 
-  lms-auth-db:
+  lms-course-db:
     image: postgres:18
-    container_name: lms-auth-db
+    container_name: lms-course-db
     ports:
       - "5432:5432"
     restart: unless-stopped
     volumes:
-      - "lms-auth-db-data:/var/lib/postgresql"
+      - "lms-course-db-data:/var/lib/postgresql"
     environment:
-      POSTGRES_DB: lms-auth-db
-      POSTGRES_USER: lms-auth-user
-      POSTGRES_PASSWORD: lms-auth-password
+      POSTGRES_DB: lms-course-db
+      POSTGRES_USER: lms-course-user
+      POSTGRES_PASSWORD: lms-course-password
 
   sonarqube:
     image: sonarqube:26.11.0.134175-community
@@ -48,7 +48,7 @@ services:
 
 
 volumes:
-  lms-auth-db-data:
+  lms-course-db-data:
   sonarqube-data:
   redis_data:
   keycloak_data:
