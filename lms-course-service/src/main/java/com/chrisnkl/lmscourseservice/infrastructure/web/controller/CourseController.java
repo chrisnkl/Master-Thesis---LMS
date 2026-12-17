@@ -42,9 +42,11 @@ public class CourseController {
 
     }
 
-    @GetMapping
-    public ResponseEntity<ApiResponse<?>> getParticipatedCourses(@AuthenticationPrincipal Jwt jwt) {
-        String userId = jwt
+    @GetMapping("/participated")
+    public ResponseEntity<ApiResponse<?>> getParticipatedCourses(@AuthenticationPrincipal Jwt jwt,
+                                                                 @RequestParam(required = false, defaultValue =  "0") int page,
+                                                                 @RequestParam(required = false, defaultValue = "20") int size) {
+
         PageResult<Course> coursePageResult = getCoursesUseCase.getCourses(page, size);
         PageResult<CourseResponse> responsePageResult = courseWebMapper.toResponsePage(coursePageResult);
 
