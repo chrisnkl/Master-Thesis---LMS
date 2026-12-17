@@ -12,6 +12,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -28,6 +30,7 @@ public class CourseController {
     private final CreateCourseUseCase createCourseUseCase;
 
     @GetMapping
+    // TODO: Check permission
     public ResponseEntity<ApiResponse<?>> getCourses(@RequestParam(required = false, defaultValue = "0") int page,
                                                   @RequestParam(required = false, defaultValue = "20") int size) {
 
@@ -37,6 +40,15 @@ public class CourseController {
 
         return ResponseEntity.ok(ApiResponse.ok("Courses retrieved successfully.", responsePageResult));
 
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<?>> getParticipatedCourses(@AuthenticationPrincipal Jwt jwt) {
+        String userId = jwt
+        PageResult<Course> coursePageResult = getCoursesUseCase.getCourses(page, size);
+        PageResult<CourseResponse> responsePageResult = courseWebMapper.toResponsePage(coursePageResult);
+
+        return ResponseEntity.ok(ApiResponse.ok("Courses retrieved successfully.", responsePageResult));
     }
 
     @PostMapping
