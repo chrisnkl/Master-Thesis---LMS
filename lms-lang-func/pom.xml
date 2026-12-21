@@ -18,6 +18,12 @@
     <properties>
         <functionAppName>lms-lang-func</functionAppName>
         <functionResourceGroup>java-functions-group</functionResourceGroup>
+
+        <!--   Move to parent   -->
+        <sonar.organization>chrisnkl</sonar.organization>
+
+        <sonar.projectKey>lms-lang-func</sonar.projectKey>
+        <sonar.projectName>lms-lang-func</sonar.projectName>
     </properties>
 
     <dependencies>
