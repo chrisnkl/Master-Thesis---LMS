@@ -1,0 +1,49 @@
+trigger: none # disable auto triggering when push
+pr: none # disable auto triggering when pull request
+
+
+# Specify the parameters of the pipeline
+parameters:
+  - name: environment
+    displayName: 'Environment to run'
+    type: string
+    default: dev
+    values:
+      - 'dev'
+      - 'prod'
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  # Variable group based on environment
+  - group: lms-client-${{ parameters.environment }}
+  - name: nodeVersion
+    value: '22.24.x'
+
+steps:
+
+  # Install NodeJS which is required for the frontend build
+  - task: UseNode@1
+    inputs:
+      version: $(nodeVersion)
+    displayName: 'Install Node.JS'
+
+  # Install the dependencies
+  - script: npm ci
+    displayName: 'Install dependencies from package-lock.json'
+
+  # Run the build
+  - script: npm run build
+    displayName: 'Building client (environment= ${{parameters.environment}})'
+    env:
+      VITE_CLIENT_ID: $(VITE_CLIENT_ID)
+
+  - task: AzureStaticWebApp@0
+    displayName: 'Deploy to Azure SWA (environment= ${{ parameters.environment }})'
+    inputs:
+      app_location: '/dist'
+      output_location: ''
+      skip_app_build: true
+      skip_api_build: true
+      azure_static_web_apps_api_token: $(swa_deployment_token)

@@ -15,7 +15,7 @@ public record CacheConfig(
     public static CacheConfig create() {
         String host = AppKey.REDIS_HOST.getValue();
         int port = Integer.parseInt(AppKey.REDIS_PORT.getValue());
-        int ttl = Integer.parseInt(AppKey.REDIS_TTL.getValue());
+        int ttl = Integer.parseInt(AppKey.CACHE_TTL.getValue());
 
         String user = AppKey.REDIS_USER.getValue();
         String password = AppKey.REDIS_PASSWORD.getValue();

@@ -4,12 +4,13 @@ import com.chrisnkl.libs.exception.impl.AppKeyMissingException;
 
 public enum AppKey {
 
+    REDIS_ENABLED,
     REDIS_HOST,
     REDIS_PORT,
-    REDIS_TTL,
     REDIS_USER,
     REDIS_PASSWORD,
-    REDIS_SSL;
+    REDIS_SSL,
+    CACHE_TTL;
 
     public String getValue() {
         return getEnvironmentVariable(this.name().toUpperCase());
@@ -22,6 +23,10 @@ public enum AppKey {
         }
         if (value == null || value.isBlank()) throw new AppKeyMissingException(key);
         return value;
+    }
+
+    public static Long getEnvironmentVariableLong(String key) {
+        return Long.parseLong(getEnvironmentVariable(key));
     }
 
 }
