@@ -9,6 +9,8 @@ import com.chrisnkl.lmscourseservice.infrastructure.web.request.CreateCourseRequ
 import com.chrisnkl.lmscourseservice.infrastructure.web.response.ApiResponse;
 import com.chrisnkl.lmscourseservice.infrastructure.web.response.CourseResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -42,10 +44,10 @@ public class CourseController {
 
     }
 
-    @GetMapping("/participated")
+    @GetMapping("/me")
     public ResponseEntity<ApiResponse<?>> getParticipatedCourses(@AuthenticationPrincipal Jwt jwt,
-                                                                 @RequestParam(required = false, defaultValue =  "0") int page,
-                                                                 @RequestParam(required = false, defaultValue = "20") int size) {
+                                                                 @RequestParam(required = false, defaultValue =  "0") @Min(0) int page,
+                                                                 @RequestParam(required = false, defaultValue = "20") @Min(1) @Max(100) int size) {
 
         PageResult<Course> coursePageResult = getCoursesUseCase.getCourses(page, size);
         PageResult<CourseResponse> responsePageResult = courseWebMapper.toResponsePage(coursePageResult);

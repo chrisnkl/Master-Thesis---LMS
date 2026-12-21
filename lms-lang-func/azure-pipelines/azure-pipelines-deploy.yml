@@ -1,0 +1,56 @@
+trigger: none
+pr: none
+
+parameters:
+  - name: environment
+    displayName: 'Environment to run'
+    type: string
+    default: dev
+    values:
+      - 'dev'
+      - 'prod'
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: lms-lang-func-${{ parameters.environment }}
+  - name: javaVersion
+    value: '25'
+
+steps:
+
+  - task: JavaToolInstaller@1
+    displayName: 'Use Pre-installed Java 25'
+    inputs:
+      version: $(javaVersion)
+      jdkArchitectureOption: 'x64'
+      jdkSourceOption: 'PreInstalled'
+
+  - task: Maven@4
+    displayName: 'Build & Package Function (env=${{ parameters.environment }})'
+    inputs:
+       mavenPomFile: 'pom.xml'
+       goals: 'clean package'
+       options: '-B'
+       mavenAuthenticateFeed: true
+
+  - task: ArchiveFiles@2
+    displayName: 'Zip Function App Artifact'
+    inputs:
+      rootFolderOrFile: '$(System.DefaultWorkingDirectory)/target/azure-functions/lms-lang-func'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/lms-lang-func.zip'
+      replaceExistingArchive: true
+
+  - task: AzureFunctionApp@2
+    displayName: 'Deploy to Azure Functions Flex Consumption (env=${{ parameters.environment }})'
+    inputs:
+      connectedServiceNameARM: $(azureServiceConnection)
+      appType: 'functionAppLinux'
+      isFlexConsumption: true
+      appName: $(functionAppName)
+      resourceGroupName: $(resourceGroupName)
+      package: '$(Build.ArtifactStagingDirectory)/lms-lang-func.zip'
+

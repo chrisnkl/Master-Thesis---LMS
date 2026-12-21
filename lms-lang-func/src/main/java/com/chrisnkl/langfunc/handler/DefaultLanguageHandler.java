@@ -1,6 +1,8 @@
 package com.chrisnkl.langfunc.handler;
 
 import com.chrisnkl.langfunc.app.AppContainer;
+import com.chrisnkl.langfunc.app.AppKey;
+import com.chrisnkl.langfunc.domain.LanguageCacheRecord;
 import com.chrisnkl.langfunc.domain.SupportedLanguage;
 import com.chrisnkl.langfunc.exception.LanguageException;
 import com.chrisnkl.langfunc.exception.LanguageMissingException;
@@ -19,28 +21,32 @@ import java.util.concurrent.ConcurrentHashMap;
 @Slf4j
 public class DefaultLanguageHandler implements LanguageHandler {
 
-    private static final Map<SupportedLanguage, Map<String, String>> MEMORY_CACHE = new ConcurrentHashMap<>();
+    private static final Map<SupportedLanguage, LanguageCacheRecord> MEMORY_CACHE = new ConcurrentHashMap<>();
     private final ObjectMapper objectMapper = AppContainer.getObjectMapper();
     private final RedisHelper redisHelper = AppContainer.getRedisHelper();
     private final String CACHE_KEY = "i18n:";
+    private final long DEFAULT_MEMORY_TTL_SECONDS = 300L;
 
-    // TODO: Need to add ttl on memory cache
     private Map<String, String> loadFromCache(SupportedLanguage language) {
 
-        final String key = CACHE_KEY + language.getLanguageCode().toLowerCase();
+        // 1. L1 In-Memory Hit (0 allocations, 0 JSON parsing)
+        LanguageCacheRecord l1 = MEMORY_CACHE.get(language);
+        if (l1 != null && l1.isActive()) {
+            return l1.translations();
+        }
 
+        final String key = CACHE_KEY + language.getLanguageCode().toLowerCase();
         try {
 
-            Map<String, String> cachedTranslations = MEMORY_CACHE.get(language);
-            if (cachedTranslations != null) return cachedTranslations;
+            if (AppContainer.getRedisHelper() != null) {
+                String value = redisHelper.getRedisClient().get(key);
+                if (value != null && !value.isBlank()) {
+                    Map<String, String> cachedTranslations = objectMapper.readValue(value, new TypeReference<Map<String, String>>() {});
 
-            String value = redisHelper.getRedisClient().get(key);
-            if (value != null && !value.isBlank()) {
-
-                cachedTranslations = objectMapper.readValue(value, new TypeReference<Map<String, String>>() {});
-                MEMORY_CACHE.put(language, cachedTranslations);
-
-                return cachedTranslations;
+                    // Invalidate memory cache
+                    MEMORY_CACHE.put(language, LanguageCacheRecord.withTtlSeconds(cachedTranslations, getMemoryTtl()));
+                    return cachedTranslations;
+                }
             }
         } catch (JacksonException e) {
             log.error("Error parsing translations from redis for language code: {}", language.getLanguageCode(), e);
@@ -72,12 +78,14 @@ public class DefaultLanguageHandler implements LanguageHandler {
 
             if (inputStream == null) throw new LanguageMissingException("Translation file not found for language code: " + language.getLanguageCode());
 
-            Map<String, String> translations =  objectMapper.readValue(inputStream, new TypeReference<Map<String, String>>() {});
+            Map<String, String> translations = objectMapper.readValue(inputStream, new TypeReference<Map<String, String>>() {});
             String value = objectMapper.writeValueAsString(translations);
 
+            LanguageCacheRecord newRecord = LanguageCacheRecord.withTtlSeconds(translations, getMemoryTtl());
+
             // Cache the translations
-            MEMORY_CACHE.put(language, translations);
-            if (redisHelper.getRedisClient() != null) {
+            MEMORY_CACHE.put(language, newRecord);
+            if (redisHelper != null && redisHelper.getRedisClient() != null) {
                 try {
                     redisHelper.getRedisClient().set(key, value, SetParams.setParams().ex(redisHelper.getCacheConfig().ttl()));
                 } catch (Exception e) {
@@ -96,6 +104,15 @@ public class DefaultLanguageHandler implements LanguageHandler {
         } catch (Exception e) {
             log.error("Error loading translations for language code: {}", language.getLanguageCode(), e);
             throw new LanguageException("Failed to load translations for language code: " + language.getLanguageCode());
+        }
+    }
+
+    private long getMemoryTtl() {
+        try {
+             return AppKey.getEnvironmentVariableLong(AppKey.CACHE_TTL.name());
+        } catch (Exception e) {
+            log.warn("Failed to retrieve memory TTL from environment variables, using default value={}s.", DEFAULT_MEMORY_TTL_SECONDS);
+            return DEFAULT_MEMORY_TTL_SECONDS;
         }
     }
 }
