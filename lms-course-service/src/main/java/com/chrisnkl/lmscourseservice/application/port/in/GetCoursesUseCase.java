@@ -6,6 +6,10 @@ import com.chrisnkl.lmscourseservice.domain.exception.course.NotFoundCourseExcep
 
 public interface GetCoursesUseCase {
 
-    PageResult<Course> getCourses(int page, int size) throws NotFoundCourseException;
+    // Returns all the courses
+    PageResult<Course> getCourses(String userId, int page, int size) throws NotFoundCourseException;
+
+    // Returns the user's participated courses
+    PageResult<Course> getParticipatedCourses(String userId, int page, int size) throws NotFoundCourseException;
 
 }

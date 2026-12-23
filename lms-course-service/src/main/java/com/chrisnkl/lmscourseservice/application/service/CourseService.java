@@ -3,6 +3,7 @@ package com.chrisnkl.lmscourseservice.application.service;
 import com.chrisnkl.lmscourseservice.application.port.in.CreateCourseUseCase;
 import com.chrisnkl.lmscourseservice.application.port.in.GetCoursesUseCase;
 import com.chrisnkl.lmscourseservice.application.port.out.CourseRepositoryPort;
+import com.chrisnkl.lmscourseservice.domain.exception.course.NotFoundCourseException;
 import com.chrisnkl.lmscourseservice.domain.model.course.Course;
 import com.chrisnkl.lmscourseservice.domain.PageResult;
 import com.chrisnkl.lmscourseservice.domain.exception.course.CourseCreationException;
@@ -25,8 +26,14 @@ public class CourseService implements CreateCourseUseCase, GetCoursesUseCase {
 
     }
 
+
     @Override
-    public PageResult<Course> getCourses(int page, int size) {
-        return courseRepositoryPort.getCourses(page, size);
+    public PageResult<Course> getCourses(String userId, int page, int size) throws NotFoundCourseException {
+        return courseRepositoryPort.getCourses(userId, page, size);
+    }
+
+    @Override
+    public PageResult<Course> getParticipatedCourses(String userId, int page, int size) throws NotFoundCourseException {
+        return courseRepositoryPort.getParticipatedCourses(userId, page, size);
     }
 }
